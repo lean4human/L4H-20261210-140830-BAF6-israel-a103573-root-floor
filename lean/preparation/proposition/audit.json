@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both roots equal zero at k = 0. At k = 1 they coincide again, and leastness selects zero for index zero.",
+      "clause": "nonnegative-real-roots",
+      "conclusion": "The displayed difference subtracts the cube root from the square root before integer floor is applied.",
+      "definitions": "Real.sqrt k and real k raised to 1/3 denote the ordinary nonnegative square and cube roots on the candidate domain.",
+      "dependencies": "Mathlib provides Real.sqrt, real exponentiation and the integer floor used by the source sequence predicate.",
+      "hypotheses": "The sequence predicate restricts k to ℕ, so the real input to both root functions is always nonnegative.",
+      "nonvacuity": "The natural-number candidate set includes zero, which is an actual witness to the floor equation at index zero.",
+      "quantifiers": "The root expression is evaluated on the real cast of each natural-number candidate k at every index.",
+      "scope_and_credit": "The original OEIS NAME gives the root difference. The signed FORMULA separately belongs to Robert Israel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The set at n = 0 contains k = 0, which is below every natural candidate and therefore forces a 0 = 0.",
+      "clause": "least-source-sequence",
+      "conclusion": "A sequence satisfies the defining condition exactly when its value at each index is the least candidate satisfying the floor equation.",
+      "definitions": "IsLeast asserts that a n belongs to the candidate set and is less than or equal to every element of that set.",
+      "dependencies": "Mathlib supplies IsLeast, natural-number order, natural-to-real and natural-to-integer casts, and integer floor.",
+      "hypotheses": "Both the index n and the candidate k are natural numbers. The integer comparison is floor of the root difference equal to the integer cast of n.",
+      "nonvacuity": "The first conjunct of the target requires a witness sequence with this predicate and makes the later universal assertion substantive.",
+      "quantifiers": "The predicate takes a natural-number sequence and requires the least-element property independently at every natural index.",
+      "scope_and_credit": "OEIS NAME gives the least-integer definition, and the OFFSET and the search initialized at zero confirm the indexing convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every exponent is positive, so all six terms vanish at n = 0 and the approximation has value zero there.",
+      "clause": "real-approximation",
+      "conclusion": "The target uses the real sum T(n) as a whole inside each ceiling, preserving the order of operations in the source.",
+      "definitions": "The terms have exponents 2, 5/3, 4/3, 1, 2/3 and 1/3, with coefficients 1, 2, 7/3, 2, 110/81 and 182/243 in order.",
+      "dependencies": "Mathlib provides natural powers, real powers, real division for the fractional coefficients and the cast from ℕ to ℝ.",
+      "hypotheses": "The base is nonnegative because n is natural, and the displayed fractions use real exponents and real coefficients.",
+      "nonvacuity": "The approximation is defined at every natural index. For instance, substituting one gives six finite real terms.",
+      "quantifiers": "The approximation takes every natural index n and returns a real value evaluated after casting n to ℝ.",
+      "scope_and_credit": "All six terms reproduce the expression inside each ceiling in the FORMULA entry signed by Robert Israel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Existence includes a(0) at the zero index. The fixed upstream candidate theorem handles zero and all positive indices.",
+      "clause": "source-existence",
+      "conclusion": "The target asserts existence of the sequence as a separate conjunct, which supplies the sequence presupposed by the OEIS formula.",
+      "definitions": "Admissibility requires IsLeast for the natural candidates satisfying the integer floor equation at each index.",
+      "dependencies": "The frozen target uses the source sequence predicate. The fixed upstream result obtains a witness from its per-index candidate theorem.",
+      "hypotheses": "The existence obligation has the domains and conventions of the sequence definition, with no extra mathematical premises.",
+      "nonvacuity": "The witness required by the first conjunct instantiates the universal conclusion on actual least candidates for every index.",
+      "quantifiers": "The first conjunct quantifies existentially over one total function ℕ → ℕ that meets the definition at every index.",
+      "scope_and_credit": "The OEIS wording uses a defined sequence. The frozen manuscript and the fixed Lean claim make that presupposition explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the source value and T(0) both equal zero, so the first disjunct holds at the initial index.",
+      "clause": "universal-ceiling-disjunction",
+      "conclusion": "The first alternative is the ceiling of T(n). The second is that same integer ceiling plus one. The target proves the disjunction.",
+      "definitions": "The sequence value is cast to ℤ and compared with the integer ceiling of the real approximation in both disjuncts.",
+      "dependencies": "The formula uses the frozen approximation, the source sequence predicate, the cast into ℤ and Mathlib integer ceiling.",
+      "hypotheses": "The premise is precisely the source sequence predicate. Every admissible sequence and every natural index are covered.",
+      "nonvacuity": "The existence conjunct ensures that admissible sequences are available and the universal implication has actual instances.",
+      "quantifiers": "The second conjunct quantifies over every admissible sequence and then every natural index, including zero.",
+      "scope_and_credit": "The disjunction is Robert Israel’s full signed FORMULA conjecture, and the upstream theorem proves it for every index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OEIS OFFSET starts at zero and the examples give a(0) = 0. The fixed upstream zero case takes the first ceiling alternative.",
+      "clause": "integer-rounding-zero-index",
+      "conclusion": "The target applies the two-candidate conclusion at index zero under the same integer rounding conventions as at higher indices.",
+      "definitions": "The floor of the real root difference and the ceiling of the real approximation are values in the integer type ℤ.",
+      "dependencies": "Mathlib integer floor and ceiling provide the rounding operations, and the fixed upstream candidate result supplies the boundary case.",
+      "hypotheses": "The root input is a cast from ℕ, the floor equation compares against n cast to ℤ, and the conclusion casts a n to ℤ.",
+      "nonvacuity": "The zero case has a concrete least member k = 0. The general existence conjunct covers the entire sequence.",
+      "quantifiers": "The natural index quantifiers in the source predicate and the conclusion range over zero and every positive integer.",
+      "scope_and_credit": "OEIS OFFSET and the initial example determine the boundary, while NAME and the signed FORMULA determine floor and ceiling.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0467ad4e11de934a117341d2fc89e769219033558dc8d40e907b0269a7c0c48e",
+  "repository": "lean4human/L4H-20261210-140830-BAF6-israel-a103573-root-floor",
+  "reviewer_operation": "site-review-elv1b_S0vYo0xPIo1A6G1CWQ2JSKRe6mS-v8ROnIJFk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS revision 13 NAME supplies the leastness definition, OFFSET and the zero-starting code fix the nonnegative domain, and the signed FORMULA supplies all six real terms and both ceiling alternatives. The frozen proposition asserts existence and includes every natural index for each admissible sequence. The frozen README and Lean substrings account for the root conventions, signed integer floor, integer ceiling and the zero boundary. The solved declaration proves that same proposition in the positive direction.",
+  "source_digest": "3e71bd5461b7f64ca143f922bf69681c5aaa39fcf9ee7179ac3b709756287e6e",
+  "target_id": "proposition"
+}
