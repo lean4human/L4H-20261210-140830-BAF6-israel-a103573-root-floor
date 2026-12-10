@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-140830-BAF6-israel-a103573-root-floor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Call a sequence $a:\\mathbb Z_{\\ge 0}\\to\\mathbb Z_{\\ge 0}$ admissible if, for every nonnegative integer $n$, $a(n)$ is the least element of $\\{k\\in\\mathbb Z_{\\ge 0}:\\lfloor\\sqrt{k}-\\sqrt[3]{k}\\rfloor=n\\}$.\n\nDefine\n\n$$\nT(n)=n^2+2n^{5/3}+\\frac{7}{3}n^{4/3}+2n+\\frac{110}{81}n^{2/3}+\\frac{182}{243}n^{1/3}.\n$$\n\nProve that an admissible sequence exists and that for every admissible sequence $a$ and every nonnegative integer $n$,\n\n$$\na(n)\\in\\bigl\\{\\lceil T(n)\\rceil,\\ \\lceil T(n)\\rceil+1\\bigr\\}.\n$$",
+          "title": "Israel’s root-difference ceiling conjecture for OEIS A103573",
+          "value": "The formula narrows a least-integer search involving two real roots to two consecutive integer candidates at every index."
+        },
+        "zh": {
+          "statement": "若数列 $a:\\mathbb Z_{\\ge 0}\\to\\mathbb Z_{\\ge 0}$ 对每个非负整数 $n$ 都满足 $a(n)$ 为集合 $\\{k\\in\\mathbb Z_{\\ge 0}:\\lfloor\\sqrt{k}-\\sqrt[3]{k}\\rfloor=n\\}$ 的最小元，则称 $a$ 满足定义条件。\n\n定义\n\n$$\nT(n)=n^2+2n^{5/3}+\\frac{7}{3}n^{4/3}+2n+\\frac{110}{81}n^{2/3}+\\frac{182}{243}n^{1/3}.\n$$\n\n证明存在满足定义条件的数列，并且对每个这样的数列 $a$ 及每个非负整数 $n$，都有\n\n$$\na(n)\\in\\bigl\\{\\lceil T(n)\\rceil,\\ \\lceil T(n)\\rceil+1\\bigr\\}.\n$$",
+          "title": "Israel 关于 OEIS A103573 的平方根与立方根之差的上取整猜想",
+          "value": "该公式把每个下标上涉及两种实根的最小整数搜索缩小到两个相邻的整数候选值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Revision 13, FORMULA (%F), the conjecture signed Robert Israel on July 6, 2026. NAME (%N), OFFSET (%O), and the Mathematica listing (%t) give the least-integer definition, the zero offset and the search starting at zero.",
+        "path": "README.md",
+        "prior_credit": "Ray G. Opao submitted OEIS sequence A103573 on March 22, 2005, as recorded in %A. Robert Israel proposed the ceiling conjecture in %F on July 6, 2026. TrureTuring’s fixed Lean theorem D5.S3.ArithSums.IsraelA103573RootFloor.result proves existence and leastness and the two ceiling possibilities for every index, including zero.",
+        "revision": "5220bdb1766239947eb5a365b84182e85a3b6be3",
+        "sha256": "3e71bd5461b7f64ca143f922bf69681c5aaa39fcf9ee7179ac3b709756287e6e"
+      },
+      "state": "preparing",
+      "target_digest": "d8f1d9f96f8028c0683efdbc2fc0ed9a2baabe7b50e1297d6f2ac753a14c1a76"
+    }
+  }
 }
