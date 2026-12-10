@@ -24,6 +24,30 @@
           "value": "该公式把每个下标上涉及两种实根的最小整数搜索缩小到两个相邻的整数候选值。"
         }
       },
+      "review": {
+        "boundary_cases": "The source starts at index zero and records zero as the initial value. At zero the least candidate is zero and T(0)=0, so the first ceiling alternative holds.",
+        "correspondence": {
+          "conclusion": "An admissible sequence exists, and for every admissible sequence and every natural index its integer-cast value equals the ceiling of T(n) or that ceiling plus one.",
+          "correspondence": "The six source excerpts are exact substrings of the frozen README, and the associated fragments are exact substrings of its Target.lean. The upward and downward roundings occur in the same positions and types as in the source.",
+          "definitions": "IsLeast over natural candidates encodes both membership and minimality. Real.sqrt and the real power with exponent 1/3 encode the two roots, and the frozen approximation retains all six real terms.",
+          "hypotheses": "The only conditional premise is that the sequence satisfies its defining leastness property. The natural domain fixes both the indices and the candidate integers as nonnegative.",
+          "reviewer": "site-review-elv1b_S0vYo0xPIo1A6G1CWQ2JSKRe6mS-v8ROnIJFk",
+          "scope": "This is the complete two-ceiling conjecture from the signed FORMULA, with the source sequence made explicit. The dossier at Triage lines 121–123 records a separate branch-selection follow-up.",
+          "source_statement": "The signed OEIS A103573 revision 13 FORMULA proposes two ceiling values for the sequence defined in NAME. OFFSET starts at zero, and the Mathematica code starts its candidate search at zero."
+        },
+        "dependencies": "The frozen file depends on Mathlib for the real and order operations. The proof reference is TrureTuring revision 1161e97e2525bf5f234321685d4420c8c52f30a4, where the full claim appears at lines 16–26 and result at 226–236.",
+        "domains": "The indices, candidate integers and sequence values lie in ℕ. The roots and fractional powers are real on nonnegative inputs, and integer floor and ceiling take values in ℤ.",
+        "evidence": {
+          "audit_sha256": "15c83b72c48030aec9e72fe8654c80ff0cdc57673bd3d880016f33644f1ef7f4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0467ad4e11de934a117341d2fc89e769219033558dc8d40e907b0269a7c0c48e"
+        },
+        "nonvacuity": "The first conjunct requires an admissible sequence. In the fixed upstream result the per-index least-candidate witnesses supply that sequence, including a witness at index zero.",
+        "preparer": "site-publication-5220bdb1766239947eb5a365b84182e85a3b6be3",
+        "reviewer": "site-review-elv1b_S0vYo0xPIo1A6G1CWQ2JSKRe6mS-v8ROnIJFk",
+        "source_sha256": "3e71bd5461b7f64ca143f922bf69681c5aaa39fcf9ee7179ac3b709756287e6e",
+        "target_digest": "d8f1d9f96f8028c0683efdbc2fc0ed9a2baabe7b50e1297d6f2ac753a14c1a76"
+      },
       "source": {
         "authors": [
           "Robert Israel"
@@ -34,7 +58,7 @@
         "revision": "5220bdb1766239947eb5a365b84182e85a3b6be3",
         "sha256": "3e71bd5461b7f64ca143f922bf69681c5aaa39fcf9ee7179ac3b709756287e6e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d8f1d9f96f8028c0683efdbc2fc0ed9a2baabe7b50e1297d6f2ac753a14c1a76"
     }
   }

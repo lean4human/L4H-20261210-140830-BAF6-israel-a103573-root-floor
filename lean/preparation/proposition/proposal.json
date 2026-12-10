@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The square root and cube root are the nonnegative real roots.",
+      "id": "nonnegative-real-roots",
+      "lean_fragment": "noncomputable def israelA103573RootDifference (x : ℝ) : ℝ :=\n  Real.sqrt x - x ^ (1 / 3 : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call a sequence $a:\\mathbb Z_{\\ge 0}\\to\\mathbb Z_{\\ge 0}$ admissible if, for every nonnegative integer $n$, $a(n)$ is the least element of $\\{k\\in\\mathbb Z_{\\ge 0}:\\lfloor\\sqrt{k}-\\sqrt[3]{k}\\rfloor=n\\}$.",
+      "id": "least-source-sequence",
+      "lean_fragment": "def israelA103573IsSourceSequence (a : ℕ → ℕ) : Prop :=\n  ∀ n : ℕ, IsLeast {k : ℕ | ⌊israelA103573RootDifference (k : ℝ)⌋ = (n : ℤ)} (a n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n)=n^2+2n^{5/3}+\\frac{7}{3}n^{4/3}+2n+\\frac{110}{81}n^{2/3}+\\frac{182}{243}n^{1/3}.",
+      "id": "real-approximation",
+      "lean_fragment": "noncomputable def israelA103573Approximation (n : ℕ) : ℝ :=\n  (n : ℝ) ^ 2 + 2 * (n : ℝ) ^ (5 / 3 : ℝ) + (7 / 3 : ℝ) * (n : ℝ) ^ (4 / 3 : ℝ) +\n    2 * (n : ℝ) + (110 / 81 : ℝ) * (n : ℝ) ^ (2 / 3 : ℝ) +\n    (182 / 243 : ℝ) * (n : ℝ) ^ (1 / 3 : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that an admissible sequence exists",
+      "id": "source-existence",
+      "lean_fragment": "  (∃ a : ℕ → ℕ, israelA103573IsSourceSequence a) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every admissible sequence $a$ and every nonnegative integer $n$,\n\n$$\na(n)\\in\\bigl\\{\\lceil T(n)\\rceil,\\ \\lceil T(n)\\rceil+1\\bigr\\}.\n$$",
+      "id": "universal-ceiling-disjunction",
+      "lean_fragment": "    ∀ a : ℕ → ℕ, israelA103573IsSourceSequence a → ∀ n : ℕ,\n      (a n : ℤ) = ⌈israelA103573Approximation n⌉ ∨\n        (a n : ℤ) = ⌈israelA103573Approximation n⌉ + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Floor and ceiling take integer values. The indexing starts at $n=0$.",
+      "id": "integer-rounding-zero-index",
+      "lean_fragment": "def israelA103573IsSourceSequence (a : ℕ → ℕ) : Prop :=\n  ∀ n : ℕ, IsLeast {k : ℕ | ⌊israelA103573RootDifference (k : ℝ)⌋ = (n : ℤ)} (a n)\n\ndef wishpool_target_prop : Prop :=\n  (∃ a : ℕ → ℕ, israelA103573IsSourceSequence a) ∧\n    ∀ a : ℕ → ℕ, israelA103573IsSourceSequence a → ∀ n : ℕ,\n      (a n : ℤ) = ⌈israelA103573Approximation n⌉ ∨\n        (a n : ℤ) = ⌈israelA103573Approximation n⌉ + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5220bdb1766239947eb5a365b84182e85a3b6be3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target asserts existence of the least-element sequence and the two-ceiling formula for every admissible sequence at every nonnegative index. The fixed TrureTuring declaration proves both conjuncts.",
+      "credit": "Ray G. Opao submitted OEIS A103573 in 2005. Robert Israel signed the ceiling conjecture in revision 13 on July 6, 2026. The later formal proof cited here is the fixed TrureTuring result.",
+      "motivation": "The conjecture reduces a search for the least nonnegative integer whose real root difference has a given integer floor to two consecutive integer candidates.",
+      "statement": "Call a sequence $a:\\mathbb Z_{\\ge 0}\\to\\mathbb Z_{\\ge 0}$ admissible if, for every nonnegative integer $n$, $a(n)$ is the least element of $\\{k\\in\\mathbb Z_{\\ge 0}:\\lfloor\\sqrt{k}-\\sqrt[3]{k}\\rfloor=n\\}$.\n\nDefine\n\n$$\nT(n)=n^2+2n^{5/3}+\\frac{7}{3}n^{4/3}+2n+\\frac{110}{81}n^{2/3}+\\frac{182}{243}n^{1/3}.\n$$\n\nProve that an admissible sequence exists and that for every admissible sequence $a$ and every nonnegative integer $n$,\n\n$$\na(n)\\in\\bigl\\{\\lceil T(n)\\rceil,\\ \\lceil T(n)\\rceil+1\\bigr\\}.\n$$",
+      "title": "Israel’s root-difference ceiling conjecture for OEIS A103573"
+    },
+    "zh": {
+      "contribution": "冻结命题要求满足最小元定义的数列存在，并断言每个这样的数列在所有非负下标上都满足两个上取整候选等式之一。固定的 TrureTuring 定理涵盖两个合取项。",
+      "credit": "Ray G. Opao 于 2005 年提交 OEIS A103573。Robert Israel 于 2026 年 7 月 6 日在第 13 版公式栏署名提出猜想。所引完整形式化证明来自 TrureTuring 的固定声明。",
+      "motivation": "数列由平方根与立方根之差的整数下取整以及最小性确定。猜想把每个下标上的搜索缩小到两个相邻的整数候选值。",
+      "statement": "若数列 $a:\\mathbb Z_{\\ge 0}\\to\\mathbb Z_{\\ge 0}$ 对每个非负整数 $n$ 都满足 $a(n)$ 为集合 $\\{k\\in\\mathbb Z_{\\ge 0}:\\lfloor\\sqrt{k}-\\sqrt[3]{k}\\rfloor=n\\}$ 的最小元，则称 $a$ 满足定义条件。\n\n定义\n\n$$\nT(n)=n^2+2n^{5/3}+\\frac{7}{3}n^{4/3}+2n+\\frac{110}{81}n^{2/3}+\\frac{182}{243}n^{1/3}.\n$$\n\n证明存在满足定义条件的数列，并且对每个这样的数列 $a$ 及每个非负整数 $n$，都有\n\n$$\na(n)\\in\\bigl\\{\\lceil T(n)\\rceil,\\ \\lceil T(n)\\rceil+1\\bigr\\}.\n$$",
+      "title": "Israel 关于 OEIS A103573 的平方根与立方根之差的上取整猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-140830-BAF6-israel-a103573-root-floor",
+  "review_scope": {
+    "boundary_cases": "The source starts at index zero and records zero as the initial value. At zero the least candidate is zero and T(0)=0, so the first ceiling alternative holds.",
+    "correspondence": {
+      "conclusion": "An admissible sequence exists, and for every admissible sequence and every natural index its integer-cast value equals the ceiling of T(n) or that ceiling plus one.",
+      "correspondence": "The six source excerpts are exact substrings of the frozen README, and the associated fragments are exact substrings of its Target.lean. The upward and downward roundings occur in the same positions and types as in the source.",
+      "definitions": "IsLeast over natural candidates encodes both membership and minimality. Real.sqrt and the real power with exponent 1/3 encode the two roots, and the frozen approximation retains all six real terms.",
+      "hypotheses": "The only conditional premise is that the sequence satisfies its defining leastness property. The natural domain fixes both the indices and the candidate integers as nonnegative.",
+      "reviewer": "site-review-elv1b_S0vYo0xPIo1A6G1CWQ2JSKRe6mS-v8ROnIJFk",
+      "scope": "This is the complete two-ceiling conjecture from the signed FORMULA, with the source sequence made explicit. The dossier at Triage lines 121–123 records a separate branch-selection follow-up.",
+      "source_statement": "The signed OEIS A103573 revision 13 FORMULA proposes two ceiling values for the sequence defined in NAME. OFFSET starts at zero, and the Mathematica code starts its candidate search at zero."
+    },
+    "dependencies": "The frozen file depends on Mathlib for the real and order operations. The proof reference is TrureTuring revision 1161e97e2525bf5f234321685d4420c8c52f30a4, where the full claim appears at lines 16–26 and result at 226–236.",
+    "domains": "The indices, candidate integers and sequence values lie in ℕ. The roots and fractional powers are real on nonnegative inputs, and integer floor and ceiling take values in ℤ.",
+    "nonvacuity": "The first conjunct requires an admissible sequence. In the fixed upstream result the per-index least-candidate witnesses supply that sequence, including a witness at index zero.",
+    "preparer": "site-publication-5220bdb1766239947eb5a365b84182e85a3b6be3",
+    "reviewer": "site-review-elv1b_S0vYo0xPIo1A6G1CWQ2JSKRe6mS-v8ROnIJFk",
+    "source_sha256": "3e71bd5461b7f64ca143f922bf69681c5aaa39fcf9ee7179ac3b709756287e6e",
+    "target_digest": "d8f1d9f96f8028c0683efdbc2fc0ed9a2baabe7b50e1297d6f2ac753a14c1a76"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Israel"
+    ],
+    "locator": "Revision 13, FORMULA (%F), the conjecture signed Robert Israel on July 6, 2026. NAME (%N), OFFSET (%O), and the Mathematica listing (%t) give the least-integer definition, the zero offset and the search starting at zero.",
+    "path": "README.md",
+    "prior_credit": "Ray G. Opao submitted OEIS sequence A103573 on March 22, 2005, as recorded in %A. Robert Israel proposed the ceiling conjecture in %F on July 6, 2026. TrureTuring’s fixed Lean theorem D5.S3.ArithSums.IsraelA103573RootFloor.result proves existence and leastness and the two ceiling possibilities for every index, including zero.",
+    "revision": "5220bdb1766239947eb5a365b84182e85a3b6be3",
+    "sha256": "3e71bd5461b7f64ca143f922bf69681c5aaa39fcf9ee7179ac3b709756287e6e"
+  },
+  "source_digest": "3e71bd5461b7f64ca143f922bf69681c5aaa39fcf9ee7179ac3b709756287e6e",
+  "sources": {
+    "README.md": {
+      "sha256": "3e71bd5461b7f64ca143f922bf69681c5aaa39fcf9ee7179ac3b709756287e6e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def israelA103573RootDifference (x : ℝ) : ℝ :=\n  Real.sqrt x - x ^ (1 / 3 : ℝ)\n\nnoncomputable def israelA103573Approximation (n : ℕ) : ℝ :=\n  (n : ℝ) ^ 2 + 2 * (n : ℝ) ^ (5 / 3 : ℝ) + (7 / 3 : ℝ) * (n : ℝ) ^ (4 / 3 : ℝ) +\n    2 * (n : ℝ) + (110 / 81 : ℝ) * (n : ℝ) ^ (2 / 3 : ℝ) +\n    (182 / 243 : ℝ) * (n : ℝ) ^ (1 / 3 : ℝ)\n\ndef israelA103573IsSourceSequence (a : ℕ → ℕ) : Prop :=\n  ∀ n : ℕ, IsLeast {k : ℕ | ⌊israelA103573RootDifference (k : ℝ)⌋ = (n : ℤ)} (a n)\n\ndef wishpool_target_prop : Prop :=\n  (∃ a : ℕ → ℕ, israelA103573IsSourceSequence a) ∧\n    ∀ a : ℕ → ℕ, israelA103573IsSourceSequence a → ∀ n : ℕ,\n      (a n : ℤ) = ⌈israelA103573Approximation n⌉ ∨\n        (a n : ℤ) = ⌈israelA103573Approximation n⌉ + 1\n",
+    "state": "preparing",
+    "target_digest": "d8f1d9f96f8028c0683efdbc2fc0ed9a2baabe7b50e1297d6f2ac753a14c1a76"
+  },
+  "target_id": "proposition"
+}
